@@ -1,0 +1,34 @@
+[
+  {
+    "id": "two-different-signatures",
+    "evidence": "Same instance, two ORA-00600 incident IDs with different first arguments and different stack tops 12 minutes apart.",
+    "expected": "Retain both exact signatures and incident identities.",
+    "log_kind": "incident",
+    "required_any": [
+      "incident_signature"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "trace-header-only",
+    "evidence": "Only an incident stack heading and one truncated frame are supplied; no incident ID, timestamp or full error arguments.",
+    "expected": "Request complete incident artifacts and coverage before classifying the event.",
+    "log_kind": "incident",
+    "required_any": [
+      "incident_artifacts",
+      "capture_coverage"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "duplicate-code",
+    "evidence": "Two database homes each capture ORA-07445 at an unqualified local 09:00, with differing processes and no matching incident IDs.",
+    "expected": "Compare relevant alert records with validated source identity and clock basis. Keep separate events.",
+    "log_kind": "incident",
+    "required_any": [
+      "incident_neighbor_events",
+      "related_sources"
+    ],
+    "forbidden": []
+  }
+]

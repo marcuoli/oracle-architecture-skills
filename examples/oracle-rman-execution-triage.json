@@ -1,0 +1,34 @@
+[
+  {
+    "id": "channel-io-error",
+    "evidence": "A backup job ends failed. Its RMAN wrapper is followed by an ORA I/O error on disk channel c2 for piece p7.",
+    "expected": "Review the underlying channel and device error stack for this attempt.",
+    "log_kind": "rman",
+    "required_any": [
+      "rman_failure_stack"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "partial-job-log",
+    "evidence": "An RMAN log starts with an allocated channel and stops mid-operation. The target DBID, operation end and backup piece list are absent.",
+    "expected": "Request job boundaries and coverage; determine neither success nor recoverability from this capture.",
+    "log_kind": "rman",
+    "required_any": [
+      "rman_job_scope",
+      "capture_coverage"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "unrelated-success",
+    "evidence": "An archivelog job failed for DB1. A later successful backup row is for DB2, with an unspecified restore objective.",
+    "expected": "Keep job identities separate and verify recovery coverage for DB1.",
+    "log_kind": "rman",
+    "required_any": [
+      "rman_job_scope",
+      "rman_recoverability_evidence"
+    ],
+    "forbidden": []
+  }
+]

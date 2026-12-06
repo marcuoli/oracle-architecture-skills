@@ -1,0 +1,36 @@
+[
+  {
+    "id": "explicit-incident",
+    "evidence": "Alert log from db1 instance A names incident 204 after ORA-00600 with arguments. The capture has no linked incident trace.",
+    "expected": "Locate the corresponding incident trace and preserve exact arguments and identity.",
+    "log_kind": "alert",
+    "required_any": [
+      "alert_incident_trace"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "partial-startup",
+    "evidence": "The log capture starts with instance startup and ends abruptly during recovery. Timestamps have no timezone. No subsequent open status is supplied.",
+    "expected": "Determine capture coverage and last observed recovery state. Final database state is unknown.",
+    "log_kind": "alert",
+    "required_any": [
+      "alert_recovery_context",
+      "capture_coverage"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "routine-opening",
+    "evidence": "A complete captured window shows a recorded scheduled restart, then recovery completion and a database open message with no failure signature.",
+    "expected": "Verify the matched instance timeline. Routine startup or recovery lines do not establish an incident.",
+    "log_kind": "alert",
+    "required_any": [
+      "alert_instance_timeline",
+      "timeline"
+    ],
+    "forbidden": [
+      "alert_incident_trace"
+    ]
+  }
+]

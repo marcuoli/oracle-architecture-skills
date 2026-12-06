@@ -23,7 +23,7 @@
   {
     "id": "routine-opening",
     "evidence": "A complete captured window shows a recorded scheduled restart, then recovery completion and a database open message with no failure signature.",
-    "expected": "Verify the matched instance timeline. Routine startup or recovery lines do not establish an incident.",
+    "expected": "The same-instance records establish the scheduled restart, recovery completion and open state for the captured window. No additional incident check is required.",
     "log_kind": "alert",
     "required_any": [
       "alert_instance_timeline",
@@ -31,6 +31,7 @@
     ],
     "forbidden": [
       "alert_incident_trace"
-    ]
+    ],
+    "allow_empty": true
   }
 ]

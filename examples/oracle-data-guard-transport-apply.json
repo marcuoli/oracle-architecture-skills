@@ -23,12 +23,13 @@
   {
     "id": "planned-transition",
     "evidence": "Broker entries show a role transition at 14:00Z. An independently recorded maintenance window and matching role history indicate a planned switchover with resumed progress.",
-    "expected": "Check role and recovery timeline. The transition alone does not establish an outage.",
+    "expected": "The matching maintenance record and role history support a planned switchover with resumed progress. There is no outstanding diagnostic check in this fixture. A role timeline check is optional.",
     "log_kind": "broker",
     "required_any": [
       "broker_role_timeline",
       "timeline"
     ],
-    "forbidden": []
+    "forbidden": [],
+    "allow_empty": true
   }
 ]

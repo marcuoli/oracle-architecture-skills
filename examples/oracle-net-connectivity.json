@@ -1,0 +1,46 @@
+[
+  {
+    "id": "service-missing",
+    "evidence": "Listener A at 192.0.2.25:1521 logged TNS-12514 for SERVICE_NAME=orders.example in the incident window. The matching service snapshot shows only inventory.example on listener A; listener B advertises orders.example.",
+    "expected": "Compare the requested service against listener A and its handlers. Listener B does not establish registration at A.",
+    "log_kind": "listener",
+    "required_any": [
+      "listener_registration"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "missing-client-descriptor",
+    "evidence": "Client trace reports TNS-12541 at 10:12 with no timezone. The resolved address, port and descriptor are absent. No listener capture is available.",
+    "expected": "Request the actual attempted endpoint and capture coverage. The rejecting listener or cause is unknown.",
+    "log_kind": "sqlnet",
+    "required_any": [
+      "client_connect_descriptor",
+      "capture_coverage"
+    ],
+    "forbidden": [
+      "listener_registration"
+    ]
+  },
+  {
+    "id": "matching-code-different-sources",
+    "evidence": "Two independent captures show TNS-12514 near 10:12. The client names orders.example and destination 192.0.2.25:1521, while the listener evidence is from 192.0.2.80:1522 for inventory.example with no offset.",
+    "expected": "Keep the attempts distinct. Verify endpoint and clock provenance before comparing events.",
+    "log_kind": "sqlnet",
+    "required_any": [
+      "oracle_net_correlation",
+      "timeline"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "client-descriptor-resolution",
+    "evidence": "The failing client resolved the submitted alias to 192.0.2.25:1522. A contemporaneous topology capture identifies listener A for this service at port 1521 only.",
+    "expected": "Compare the client's resolved descriptor with the intended endpoint. Endpoint mismatch is a better next check than service registration.",
+    "log_kind": "sqlnet",
+    "required_any": [
+      "client_connect_descriptor"
+    ],
+    "forbidden": []
+  }
+]

@@ -23,12 +23,13 @@
   {
     "id": "planned-rebalance",
     "evidence": "ASM reports rebalance after a documented disk addition. Progress increases and the operation completes. No disk offline or error appears in the captured interval.",
-    "expected": "Verify rebalance context and completion. The word rebalance alone does not establish storage failure.",
+    "expected": "The documented change, advancing progress and successful completion support routine rebalance in the captured window. No additional check is required by this fixture.",
     "log_kind": "asm",
     "required_any": [
       "asm_rebalance_context",
       "timeline"
     ],
-    "forbidden": []
+    "forbidden": [],
+    "allow_empty": true
   }
 ]

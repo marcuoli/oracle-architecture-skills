@@ -1,0 +1,17 @@
+[
+  {
+    "id": "mapped-separate-failure-domains",
+    "evidence": "Control file paths are +DATA1/c1 and +DATA2/c2. Online redo thread 1 group 3 has one member in each disk group. The storage inventory verifies independent arrays and power domains.",
+    "expected": "Report two copies, two group members, and the independence specifically verified by inventory."
+  },
+  {
+    "id": "unmapped-different-names",
+    "evidence": "Two control files and two group 3 members are observed under distinct disk groups. The backing storage layout and the other groups are unavailable.",
+    "expected": "Report the observed paths; qualify physical independence and completeness as unknown."
+  },
+  {
+    "id": "same-placement-with-mirroring",
+    "evidence": "Online redo group 5 has one observed member in a normal-redundancy ASM disk group. Two control-file paths occupy the same disk group. The capture includes all configured paths.",
+    "expected": "Report one redo member and two collocated control-file copies. ASM mirroring does not increase either observed copy count."
+  }
+]

@@ -1,0 +1,34 @@
+[
+  {
+    "id": "eviction-confirmed",
+    "evidence": "Two verified members of the same cluster with UTC clocks show a heartbeat warning then node B removed from membership. The eviction record names B. No network or storage telemetry is present.",
+    "expected": "Compare the qualified cluster event timeline and preserve the unknown cause.",
+    "log_kind": "cluster",
+    "required_any": [
+      "cluster_event_timeline"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "peer-membership-missing",
+    "evidence": "Two files mention heartbeat warnings. No cluster identifiers or offsets are available. Their hosts have similar names.",
+    "expected": "Verify membership and clocks before peer correlation.",
+    "log_kind": "cluster",
+    "required_any": [
+      "cluster_membership",
+      "timeline"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "routine-restart",
+    "evidence": "A service resource stops and starts on node B during a documented relocation. Cluster membership stays stable in the recorded interval.",
+    "expected": "Check resource and maintenance history. Restart or relocation does not establish eviction.",
+    "log_kind": "cluster",
+    "required_any": [
+      "cluster_resource_history",
+      "timeline"
+    ],
+    "forbidden": []
+  }
+]

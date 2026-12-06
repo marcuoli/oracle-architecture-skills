@@ -1,0 +1,34 @@
+[
+  {
+    "id": "failed-disk-and-dismount",
+    "evidence": "ASM alert on node A reports device errors for d1 followed by dismount of DATA. Same capture shows d1 offline and DATA dismounted.",
+    "expected": "Check disk and disk-group state and corroborate the device mapping.",
+    "log_kind": "asm",
+    "required_any": [
+      "asm_diskgroup_state"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "layout-missing",
+    "evidence": "Two disk groups are mounted and labeled DATA and RECO. Their redundancy types, file policies, failure groups and backing storage are unavailable.",
+    "expected": "Request redundancy and failure-group evidence. Names alone do not establish storage independence.",
+    "log_kind": "asm",
+    "required_any": [
+      "asm_failure_groups",
+      "capture_coverage"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "planned-rebalance",
+    "evidence": "ASM reports rebalance after a documented disk addition. Progress increases and the operation completes. No disk offline or error appears in the captured interval.",
+    "expected": "Verify rebalance context and completion. The word rebalance alone does not establish storage failure.",
+    "log_kind": "asm",
+    "required_any": [
+      "asm_rebalance_context",
+      "timeline"
+    ],
+    "forbidden": []
+  }
+]

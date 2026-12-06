@@ -1,0 +1,34 @@
+[
+  {
+    "id": "resource-scope",
+    "evidence": "A host log records an NVMe timeout followed by a filesystem remount read-only. Database storage mapping is missing.",
+    "expected": "Check the specific device and filesystem relationship to database storage before assessing database impact.",
+    "log_kind": "os",
+    "required_any": [
+      "os_resource_context"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "uptime-and-no-anchor",
+    "evidence": "An excerpt has only relative uptime and an adjacent collection failure. No boot anchor, timezone or database-side timeline is supplied.",
+    "expected": "Retain uptime as relative and request clock or capture coverage evidence.",
+    "log_kind": "os",
+    "required_any": [
+      "os_clock_scope",
+      "capture_coverage"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "boot-lookalike",
+    "evidence": "Two records show the same interface name and uptime, but boot IDs and capture hosts differ. One source later records link recovery.",
+    "expected": "Keep the events separate. Verify clock and recovery context on the relevant host.",
+    "log_kind": "os",
+    "required_any": [
+      "os_clock_scope",
+      "os_recovery_context"
+    ],
+    "forbidden": []
+  }
+]

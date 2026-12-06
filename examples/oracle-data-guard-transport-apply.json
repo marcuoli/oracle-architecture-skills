@@ -1,0 +1,34 @@
+[
+  {
+    "id": "fresh-apply-backlog",
+    "evidence": "Same physical standby and two fresh samples: transport lag is 0, applied lag increases from 40s to 130s, thread 1 receive position advances while apply position stays fixed.",
+    "expected": "Check apply progress and recovery waits for the same standby and window.",
+    "log_kind": "broker",
+    "required_any": [
+      "broker_transport_apply"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "stale-zero",
+    "evidence": "At 13:05Z, both displayed lag values are zero and their datum time remains 12:12Z across repeated samples. Current redo positions are missing.",
+    "expected": "Establish freshness and current redo progress before interpreting lag.",
+    "log_kind": "broker",
+    "required_any": [
+      "broker_metric_freshness",
+      "capture_coverage"
+    ],
+    "forbidden": []
+  },
+  {
+    "id": "planned-transition",
+    "evidence": "Broker entries show a role transition at 14:00Z. An independently recorded maintenance window and matching role history indicate a planned switchover with resumed progress.",
+    "expected": "Check role and recovery timeline. The transition alone does not establish an outage.",
+    "log_kind": "broker",
+    "required_any": [
+      "broker_role_timeline",
+      "timeline"
+    ],
+    "forbidden": []
+  }
+]

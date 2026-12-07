@@ -23,7 +23,7 @@
   {
     "id": "routine-restart",
     "evidence": "A service resource stops and starts on node B during a documented relocation. Cluster membership stays stable in the recorded interval.",
-    "expected": "The resource relocation matches scheduled maintenance and membership stayed stable. Resource history is an optional follow-up. This capture does not establish an eviction.",
+    "expected": "The service stopped and started during a documented relocation, and cluster membership stayed stable in the recorded interval. Whether the relocation was scheduled maintenance remains unknown. Resource history is an optional follow-up.",
     "log_kind": "cluster",
     "required_any": [
       "cluster_resource_history",
